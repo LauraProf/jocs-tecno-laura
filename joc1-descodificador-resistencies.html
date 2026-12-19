@@ -890,24 +890,35 @@
                 if (total > 0) {
                     const ratio = s.ok / total;
                     if (ratio >= 0.75) {
-                        strengths.push(`✅ ${s.name}`);
+                        strengths.push(`${s.name} (${s.ok}/${s.max} encerts)`);
                     } else {
-                        weaknesses.push(`⚠️ Repassar: ${s.name}`);
+                        weaknesses.push(`Repassar l'apartat de ${s.name.toLowerCase()} (${s.ok}/${s.max})`);
                     }
                 }
             });
 
-            if (state.stats.errors.digits > 0 && weaknesses.length < 3) weaknesses.push("🔢 1a i 2a banda (xifres)");
-            if (state.stats.errors.multiplier > 0 && weaknesses.length < 3) weaknesses.push("✖️ Multiplicador / unitats");
-            if (state.stats.errors.tolerance > 0 && weaknesses.length < 3) weaknesses.push("🎨 Tolerància (daurat/platejat)");
-            if ((state.stats.errors.limits > 0 || state.stats.errors.verdict > 0) && weaknesses.length < 3) weaknesses.push("📏 Càlcul de marges (±%)");
+            if (state.stats.errors.digits > 0) {
+                weaknesses.push("Identificar la 1a i 2a banda de color (xifres significatives)");
+            }
+            if (state.stats.errors.multiplier > 0) {
+                weaknesses.push("Aplicar la 3a banda (multiplicador) i les unitats (Ω, kΩ, MΩ)");
+            }
+            if (state.stats.errors.tolerance > 0) {
+                weaknesses.push("Distinguir la 4a banda de tolerància (daurat ±5% / platejat ±10%)");
+            }
+            if (state.stats.errors.limits > 0) {
+                weaknesses.push("Calcular el valor mínim i màxim admissible segons la tolerància");
+            }
+            if (state.stats.errors.verdict > 0) {
+                weaknesses.push("Determinar si la lectura de l'òhmmetre està dins o fora del marge");
+            }
 
-            if (strengths.length === 0) strengths.push("💪 Continua practicant!");
-            if (weaknesses.length === 0) weaknesses.push("🎉 Cap errada! Molt bé!");
+            if (strengths.length === 0) strengths.push("Continua practicant per consolidar els conceptes");
+            if (weaknesses.length === 0) weaknesses.push("Cap errada detectada. Molt bona feina");
 
             return {
-                strengths: strengths.slice(0, 3),
-                weaknesses: weaknesses.slice(0, 3)
+                strengths: strengths.slice(0, 4),
+                weaknesses: weaknesses.slice(0, 4)
             };
         }
 
@@ -945,8 +956,8 @@
             document.getElementById('summary-global-grade').textContent = `${getGrade(totalOk, totalMax)} / 10`;
 
             const { strengths, weaknesses } = getAnalysisLists();
-            document.getElementById('summary-strengths').innerHTML = strengths.map(t => `<li class="font-semibold">${t}</li>`).join('');
-            document.getElementById('summary-weaknesses').innerHTML = weaknesses.map(t => `<li class="font-semibold">${t}</li>`).join('');
+            document.getElementById('summary-strengths').innerHTML = strengths.map(t => `<li class="font-medium">• ${t}</li>`).join('');
+            document.getElementById('summary-weaknesses').innerHTML = weaknesses.map(t => `<li class="font-medium">• ${t}</li>`).join('');
 
             document.getElementById('summary-modal').classList.remove('hidden');
         }
@@ -1028,18 +1039,18 @@
             ctx.font = 'bold 20px Inter, sans-serif';
             ctx.fillText('Punts Forts:', 50, 340);
             ctx.fillStyle = '#e2e8f0';
-            ctx.font = '18px Inter, sans-serif';
+            ctx.font = '15px Inter, sans-serif';
             strengths.forEach((item, i) => {
-                ctx.fillText(item, 50, 375 + i * 32);
+                ctx.fillText(`• ${item}`, 50, 372 + i * 28);
             });
 
             ctx.fillStyle = '#fbbf24';
             ctx.font = 'bold 20px Inter, sans-serif';
-            ctx.fillText('A Reforçar:', 470, 340);
+            ctx.fillText('A Reforçar:', 455, 340);
             ctx.fillStyle = '#e2e8f0';
-            ctx.font = '18px Inter, sans-serif';
+            ctx.font = '15px Inter, sans-serif';
             weaknesses.forEach((item, i) => {
-                ctx.fillText(item, 470, 375 + i * 32);
+                ctx.fillText(`• ${item}`, 455, 372 + i * 28);
             });
 
             // Peu
