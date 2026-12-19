@@ -67,6 +67,10 @@
 
             <!-- Marcador i Controls -->
             <div class="flex items-center gap-2 sm:gap-4">
+                <button id="open-summary-btn" onclick="openSummaryModal()" class="px-3 py-2 rounded-xl bg-indigo-600/80 hover:bg-indigo-500 text-xs sm:text-sm font-semibold text-white border border-indigo-400/50 transition flex items-center gap-1.5 cursor-pointer">
+                    <span>📊</span>
+                    <span>Avaluació</span>
+                </button>
                 <button id="toggle-table-btn" class="px-3 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-xs sm:text-sm font-semibold text-sky-300 border border-slate-600 transition flex items-center gap-1.5 cursor-pointer">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
                     <span>Taula Colors</span>
@@ -88,14 +92,21 @@
         <!-- Selector de Nivells -->
         <div class="max-w-5xl mx-auto px-4 py-2 bg-slate-900/40 border-t border-slate-800 flex gap-2 overflow-x-auto">
             <button onclick="setLevel(1)" id="lvl-btn-1" class="lvl-tab flex-1 min-w-[130px] py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-sky-600 text-white shadow-lg shadow-sky-900/40">
-                1. Pintar Franges
+                1. Pintar Franges (15)
             </button>
             <button onclick="setLevel(2)" id="lvl-btn-2" class="lvl-tab flex-1 min-w-[130px] py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-slate-800 text-slate-400 hover:bg-slate-700">
-                2. Llegir Valor
+                2. Llegir Valor (10)
             </button>
             <button onclick="setLevel(3)" id="lvl-btn-3" class="lvl-tab flex-1 min-w-[140px] py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-slate-800 text-slate-400 hover:bg-slate-700">
-                3. Tolerància i Taller
+                3. Tolerància i Taller (5)
             </button>
+        </div>
+        <!-- Barra de progrés de l'apartat -->
+        <div class="max-w-5xl mx-auto px-4 py-1.5 bg-slate-950/60 border-t border-slate-800/80 flex items-center justify-between gap-3">
+            <span id="progress-label" class="text-[11px] font-bold text-sky-300 shrink-0">Exercici 1 de 15</span>
+            <div class="flex-grow bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                <div id="progress-bar" class="bg-sky-500 h-full transition-all duration-300" style="width: 6.6%"></div>
+            </div>
         </div>
     </header>
 
@@ -246,6 +257,9 @@
                 <button type="button" id="next-btn" onclick="nextQuestion()" class="hidden w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-base shadow-lg shadow-emerald-900/50 transition transform active:scale-95 cursor-pointer">
                     Següent Repte →
                 </button>
+                <button type="button" id="level-summary-btn" onclick="openSummaryModal(state.level)" class="hidden w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-slate-700 hover:bg-slate-600 text-sky-300 font-bold text-sm border border-slate-500 transition cursor-pointer">
+                    📊 Veure Avaluació
+                </button>
             </div>
 
             <!-- Caixa de Feedback (substitueix alert()) -->
@@ -255,6 +269,67 @@
 
         </div>
     </main>
+
+    <!-- Modal de Resum d'Apartat i Informe Final per al Classroom -->
+    <div id="summary-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-800 border border-slate-600 rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto p-5 sm:p-6 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-slate-700 pb-3 mb-4">
+                <h3 id="summary-modal-title" class="text-lg font-extrabold text-white flex items-center gap-2">
+                    <span>📊</span> Resum d'Aprenentatge
+                </h3>
+                <button onclick="closeSummaryModal()" class="p-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-200 cursor-pointer">✕</button>
+            </div>
+
+            <!-- Nom de l'alumne per a la imatge descarregable -->
+            <div class="mb-4 bg-slate-900/70 p-3 rounded-2xl border border-slate-700 flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4">
+                <label for="student-name-input" class="text-xs font-bold text-slate-300 shrink-0">Nom i cognoms (per al Classroom):</label>
+                <input type="text" id="student-name-input" placeholder="Ex: Laia Martí - 4t A" class="w-full bg-slate-800 border border-slate-600 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-sky-500">
+            </div>
+
+            <!-- Estadístiques per apartat -->
+            <div id="summary-global-banner" class="mb-4 bg-gradient-to-r from-indigo-900/80 to-sky-900/80 border border-indigo-400/40 rounded-2xl p-3.5 text-center">
+                <span class="block text-[11px] uppercase tracking-wider text-indigo-200 font-bold">Nota Global</span>
+                <span id="summary-global-grade" class="font-mono text-3xl font-extrabold text-white">- / 10</span>
+            </div>
+
+            <div id="summary-stats-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                <!-- S'omple per JS -->
+            </div>
+
+            <!-- Punts forts i aspectes a reforçar -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+                <div class="bg-emerald-950/50 border border-emerald-500/30 rounded-2xl p-3.5">
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-400 mb-2 flex items-center gap-1.5">
+                        <span>💪</span> Punts Forts
+                    </h4>
+                    <ul id="summary-strengths" class="text-xs text-emerald-100 space-y-1.5">
+                        <!-- S'omple per JS -->
+                    </ul>
+                </div>
+                <div class="bg-amber-950/50 border border-amber-500/30 rounded-2xl p-3.5">
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-400 mb-2 flex items-center gap-1.5">
+                        <span>🎯</span> A Reforçar
+                    </h4>
+                    <ul id="summary-weaknesses" class="text-xs text-amber-100 space-y-1.5">
+                        <!-- S'omple per JS -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Previsualització del Canvas (oculta fins que es vol descarregar, o sempre accessible) -->
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                <button type="button" onclick="downloadReportImage()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+                    <span>⬇️</span> Descarregar Imatge (PNG)
+                </button>
+                <button type="button" onclick="closeSummaryModal()" class="px-6 py-3 rounded-2xl bg-slate-700 hover:bg-slate-600 text-white font-bold text-sm transition cursor-pointer">
+                    Continuar practicant
+                </button>
+            </div>
+            <p class="text-[11px] text-slate-400 text-center mt-3">
+                Pots descarregar la imatge o fer una captura de pantalla d'aquest quadre per adjuntar-la al Google Classroom.
+            </p>
+        </div>
+    </div>
 
     <!-- Modal / Drawer de la Taula del Codi de Colors (Ajuda d'apunts) -->
     <div id="color-table-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
@@ -290,7 +365,7 @@
 
     <!-- Peu de pàgina -->
     <footer class="text-center py-4 text-xs text-slate-500 border-t border-slate-800/80">
-        Tecnologia 4t ESO · Activitat Interactiva d'Electrònica Analògica
+        IE Can Filuà · Tecnologia 4t ESO · Activitat Interactiva d'Electrònica Analògica
     </footer>
 
     <script>
@@ -346,7 +421,20 @@
             // Dades específiques del Nivell 3
             measuredOhms: 220,
             isWithinTolerance: true,
-            userVerdict: null
+            userVerdict: null,
+            // Estadístiques per avaluar punts forts i fluixos
+            stats: {
+                1: { ok: 0, fail: 0, max: 15, name: 'Pintar Franges', queue: [] },
+                2: { ok: 0, fail: 0, max: 10, name: 'Llegir Valor', queue: [] },
+                3: { ok: 0, fail: 0, max: 5,  name: 'Tolerància i Taller', queue: [] },
+                errors: {
+                    digits: 0,
+                    multiplier: 0,
+                    tolerance: 0,
+                    limits: 0,
+                    verdict: 0
+                }
+            }
         };
 
         // ==========================================
@@ -362,15 +450,17 @@
                     envelope: { attack: 0.01, decay: 0.1, sustain: 0.05, release: 0.2 }
                 }).toDestination();
 
+                const now = Tone.now();
+
                 if (type === 'success') {
-                    synth.triggerAttackRelease('C5', '16n');
-                    setTimeout(() => synth.triggerAttackRelease('E5', '16n'), 90);
-                    setTimeout(() => synth.triggerAttackRelease('G5', '8n'), 180);
+                    synth.triggerAttackRelease('C5', '16n', now);
+                    synth.triggerAttackRelease('E5', '16n', now + 0.09);
+                    synth.triggerAttackRelease('G5', '8n', now + 0.18);
                 } else if (type === 'error') {
-                    synth.triggerAttackRelease('E3', '8n');
-                    setTimeout(() => synth.triggerAttackRelease('C3', '4n'), 130);
+                    synth.triggerAttackRelease('E3', '8n', now);
+                    synth.triggerAttackRelease('C3', '4n', now + 0.13);
                 } else if (type === 'click') {
-                    synth.triggerAttackRelease('A4', '32n');
+                    synth.triggerAttackRelease('A4', '32n', now);
                 }
             } catch (e) {
                 // Ignorem errors d'àudio si el navegador bloqueja l'autoplay
@@ -421,70 +511,104 @@
             });
         }
 
-        // Actualitza visualment els colors de les 4 bandes de la resistència
-        function renderResistorBands(bandsArray) {
-            for (let i = 0; i < 4; i++) {
-                const el = document.getElementById(`band-${i}`);
-                const colorObj = COLOR_CODES[bandsArray[i]];
-                el.style.backgroundColor = colorObj.hex;
-                
-                // Destaquem la banda activa només al nivell 1 (Pintar Franges)
-                if (state.level === 1 && state.selectedBand === i && !state.answered) {
-                    el.classList.add('band-active');
-                } else {
-                    el.classList.remove('band-active');
-                }
+        // Generem cues barrejades sense repeticions per a cada nivell
+        function shuffleList(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
             }
+            return copy;
         }
 
-        // ==========================================
-        // 5. GESTIÓ DE NIVELLS I GENERACIÓ DE REPTES
-        // ==========================================
+        function buildLevelQueue(lvl) {
+            const max = state.stats[lvl].max;
+            const list = [];
+            const shuffledPresets = shuffleList(STANDARD_VALUES);
+
+            for (let i = 0; i < max; i++) {
+                if (i < shuffledPresets.length) {
+                    const p = shuffledPresets[i];
+                    list.push([p.d1, p.d2, p.m, Math.random() < 0.75 ? 10 : 11]);
+                } else {
+                    const d1 = Math.floor(Math.random() * 9) + 1;
+                    const d2 = Math.floor(Math.random() * 10);
+                    const m = Math.floor(Math.random() * 6);
+                    list.push([d1, d2, m, Math.random() < 0.75 ? 10 : 11]);
+                }
+            }
+            state.stats[lvl].queue = shuffleList(list);
+        }
+
+        function generateRandomResistor() {
+            const s = state.stats[state.level];
+            if (s.queue.length === 0) {
+                buildLevelQueue(state.level);
+            }
+            const done = s.ok + s.fail;
+            return s.queue[done % s.max];
+        }
+
+        function updateProgressUI() {
+            const s = state.stats[state.level];
+            const done = s.ok + s.fail;
+            const current = Math.min(done + (state.answered ? 0 : 1), s.max);
+            const pct = Math.min(100, Math.round((Math.min(done, s.max) / s.max) * 100));
+
+            document.getElementById('progress-label').textContent = done >= s.max
+                ? `Apartat completat (${s.max}/${s.max})`
+                : `Exercici ${current} de ${s.max}`;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+        }
+
         function setLevel(lvl) {
             playSound('click');
             state.level = lvl;
 
-            // Actualitzem pestanyes visuals
             for (let i = 1; i <= 3; i++) {
                 const btn = document.getElementById(`lvl-btn-${i}`);
+                const ui = document.getElementById(`ui-level-${i}`);
                 if (i === lvl) {
                     btn.className = 'lvl-tab flex-1 min-w-[130px] py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-sky-600 text-white shadow-lg shadow-sky-900/40';
+                    ui.classList.remove('hidden');
                 } else {
                     btn.className = 'lvl-tab flex-1 min-w-[130px] py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-slate-800 text-slate-400 hover:bg-slate-700';
+                    ui.classList.add('hidden');
                 }
             }
-
-            // Mostrem/amaguem interfícies específiques
-            document.getElementById('ui-level-1').classList.toggle('hidden', lvl !== 1);
-            document.getElementById('ui-level-2').classList.toggle('hidden', lvl !== 2);
-            document.getElementById('ui-level-3').classList.toggle('hidden', lvl !== 3);
 
             nextQuestion();
         }
 
-        function generateRandomResistor() {
-            // 70% de probabilitat d'agafar un valor estàndard de taller, 30% completament aleatori
-            if (Math.random() < 0.7) {
-                const preset = STANDARD_VALUES[Math.floor(Math.random() * STANDARD_VALUES.length)];
-                const tolIdx = Math.random() < 0.75 ? 10 : 11; // Daurat (10) o Platejat (11)
-                return [preset.d1, preset.d2, preset.m, tolIdx];
-            } else {
-                const d1 = Math.floor(Math.random() * 9) + 1; // 1..9
-                const d2 = Math.floor(Math.random() * 10);    // 0..9
-                const m = Math.floor(Math.random() * 6);      // 0..5 (x1 fins x100.000)
-                const tolIdx = Math.random() < 0.75 ? 10 : 11;
-                return [d1, d2, m, tolIdx];
+        function renderResistorBands(bands) {
+            for (let i = 0; i < 4; i++) {
+                const bandEl = document.getElementById(`band-${i}`);
+                if (!bandEl) continue;
+                const color = COLOR_CODES[bands[i]] || COLOR_CODES[0];
+                bandEl.style.backgroundColor = color.hex;
+                if (state.level === 1 && !state.answered && i === state.selectedBand) {
+                    bandEl.classList.add('band-active');
+                } else {
+                    bandEl.classList.remove('band-active');
+                }
             }
         }
 
         function nextQuestion() {
+            const s = state.stats[state.level];
+            if (s.ok + s.fail >= s.max) {
+                openSummaryModal(state.level);
+                return;
+            }
             state.answered = false;
             state.targetBands = generateRandomResistor();
+            updateProgressUI();
             
             // Reiniciem botons i feedback
             document.getElementById('feedback-box').classList.add('hidden');
             document.getElementById('check-btn').classList.remove('hidden');
             document.getElementById('next-btn').classList.add('hidden');
+            document.getElementById('level-summary-btn').classList.add('hidden');
 
             const nominal = getNominalValue(state.targetBands);
             const tol = getTolerancePercent(state.targetBands);
@@ -661,6 +785,9 @@
                 if (isCorrect) {
                     explanation = `<strong>Excel·lent muntatge!</strong> Les 4 franges corresponen exactament a ${formatOhms(nominal)} ± ${tol}% (${c0.name}, ${c1.name}, ${c2.name}, ${c3.name}).`;
                 } else {
+                    if (state.userBands[0] !== state.targetBands[0] || state.userBands[1] !== state.targetBands[1]) state.stats.errors.digits++;
+                    if (state.userBands[2] !== state.targetBands[2]) state.stats.errors.multiplier++;
+                    if (state.userBands[3] !== state.targetBands[3]) state.stats.errors.tolerance++;
                     // Mostrem la solució correcta sobre la resistència perquè la vegin
                     renderResistorBands(state.targetBands);
                     explanation = `<strong>No coincideix!</strong> T'he mostrat els colors correctes a la resistència:<br>${breakdownText}`;
@@ -685,6 +812,8 @@
                 if (isCorrect) {
                     explanation = `<strong>Molt bé!</strong> Has llegit perfectament la resistència:<br>${breakdownText}`;
                 } else {
+                    if (!valueMatches) state.stats.errors.multiplier++;
+                    if (!tolMatches) state.stats.errors.tolerance++;
                     explanation = `<strong>Revisa els colors:</strong> Has posat ${formatOhms(userOhms)} ±${userTol}%, però el valor correcte és:<br>${breakdownText}`;
                 }
 
@@ -706,6 +835,8 @@
                 const verdictOk = state.userVerdict === state.isWithinTolerance;
 
                 isCorrect = minOk && maxOk && verdictOk;
+                if (!minOk || !maxOk) state.stats.errors.limits++;
+                if (!verdictOk) state.stats.errors.verdict++;
 
                 const statusMsg = state.isWithinTolerance
                     ? `La lectura de <strong>${state.measuredOhms} Ω</strong> està DINS del marge [${realMin} Ω, ${realMax} Ω], per tant la peça és <strong>VÀLIDA</strong>.`
@@ -724,18 +855,208 @@
                 playSound('success');
                 state.score += 10 * state.level;
                 state.streak += 1;
+                state.stats[state.level].ok++;
             } else {
                 playSound('error');
                 state.streak = 0;
+                state.stats[state.level].fail++;
             }
 
             document.getElementById('score-display').textContent = state.score;
             document.getElementById('streak-display').textContent = `${state.streak}🔥`;
+            updateProgressUI();
 
             showFeedback(isCorrect, explanation);
             document.getElementById('check-btn').classList.add('hidden');
-            document.getElementById('next-btn').classList.remove('hidden');
-            document.getElementById('next-btn').focus();
+            
+            const currentStats = state.stats[state.level];
+            const isLevelDone = (currentStats.ok + currentStats.fail) >= currentStats.max;
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.textContent = isLevelDone ? 'Finalitzar apartat →' : 'Següent Repte →';
+            nextBtn.classList.remove('hidden');
+            document.getElementById('level-summary-btn').classList.remove('hidden');
+            nextBtn.focus();
+        }
+
+        // ==========================================
+        // 7.1. RESUM D'APARTAT I INFORME PNG PER CLASSROOM
+        // ==========================================
+        function getGrade(ok, max) {
+            return ((ok / max) * 10).toFixed(1).replace('.', ',');
+        }
+
+        function getAnalysisLists() {
+            const strengths = [];
+            const weaknesses = [];
+
+            [1, 2, 3].forEach(lvl => {
+                const s = state.stats[lvl];
+                const total = s.ok + s.fail;
+                if (total > 0) {
+                    const ratio = s.ok / total;
+                    if (ratio >= 0.75) {
+                        strengths.push(`✅ ${s.name}`);
+                    } else {
+                        weaknesses.push(`⚠️ Repassar: ${s.name}`);
+                    }
+                }
+            });
+
+            if (state.stats.errors.digits > 0 && weaknesses.length < 3) weaknesses.push("🔢 1a i 2a banda (xifres)");
+            if (state.stats.errors.multiplier > 0 && weaknesses.length < 3) weaknesses.push("✖️ Multiplicador / unitats");
+            if (state.stats.errors.tolerance > 0 && weaknesses.length < 3) weaknesses.push("🎨 Tolerància (daurat/platejat)");
+            if ((state.stats.errors.limits > 0 || state.stats.errors.verdict > 0) && weaknesses.length < 3) weaknesses.push("📏 Càlcul de marges (±%)");
+
+            if (strengths.length === 0) strengths.push("💪 Continua practicant!");
+            if (weaknesses.length === 0) weaknesses.push("🎉 Cap errada! Molt bé!");
+
+            return {
+                strengths: strengths.slice(0, 3),
+                weaknesses: weaknesses.slice(0, 3)
+            };
+        }
+
+        function openSummaryModal(focusLevel = null) {
+            playSound('click');
+            const titleEl = document.getElementById('summary-modal-title');
+            titleEl.innerHTML = focusLevel
+                ? `<span>📊</span> Avaluació: ${state.stats[focusLevel].name}`
+                : `<span>📊</span> Avaluació Final · Descodificador de Resistències`;
+
+            let totalOk = 0;
+            let totalMax = 0;
+            const grid = document.getElementById('summary-stats-grid');
+            grid.innerHTML = '';
+
+            [1, 2, 3].forEach(lvl => {
+                const s = state.stats[lvl];
+                totalOk += s.ok;
+                totalMax += s.max;
+                const done = s.ok + s.fail;
+                const grade = getGrade(s.ok, s.max);
+                const numericGrade = (s.ok / s.max) * 10;
+                const highlight = focusLevel === lvl ? 'border-sky-400 ring-2 ring-sky-500/30' : 'border-slate-700';
+
+                const card = document.createElement('div');
+                card.className = `bg-slate-900/90 border ${highlight} rounded-2xl p-3 text-center`;
+                card.innerHTML = `
+                    <span class="block text-[11px] font-bold text-slate-400 mb-1">${lvl}. ${s.name}</span>
+                    <span class="font-mono text-2xl font-extrabold ${done === 0 ? 'text-slate-500' : numericGrade >= 5 ? 'text-emerald-400' : 'text-rose-400'}">${done === 0 ? '-' : grade + ' / 10'}</span>
+                    <span class="block text-[11px] text-slate-400 mt-1">${s.ok}/${s.max} fets: ${done}</span>
+                `;
+                grid.appendChild(card);
+            });
+
+            document.getElementById('summary-global-grade').textContent = `${getGrade(totalOk, totalMax)} / 10`;
+
+            const { strengths, weaknesses } = getAnalysisLists();
+            document.getElementById('summary-strengths').innerHTML = strengths.map(t => `<li class="font-semibold">${t}</li>`).join('');
+            document.getElementById('summary-weaknesses').innerHTML = weaknesses.map(t => `<li class="font-semibold">${t}</li>`).join('');
+
+            document.getElementById('summary-modal').classList.remove('hidden');
+        }
+
+        function closeSummaryModal() {
+            playSound('click');
+            document.getElementById('summary-modal').classList.add('hidden');
+        }
+
+        function downloadReportImage() {
+            playSound('click');
+            const studentName = document.getElementById('student-name-input').value.trim() || 'Alumne/a';
+            const canvas = document.createElement('canvas');
+            canvas.width = 900;
+            canvas.height = 540;
+            const ctx = canvas.getContext('2d');
+
+            // Fons
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Marc exterior
+            ctx.strokeStyle = '#38bdf8';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
+
+            // Títol
+            ctx.fillStyle = '#f8fafc';
+            ctx.font = 'bold 28px Inter, sans-serif';
+            ctx.fillText('Avaluació: El Descodificador de Resistències', 50, 72);
+
+            let totalOk = 0;
+            let totalMax = 0;
+            [1, 2, 3].forEach(lvl => {
+                totalOk += state.stats[lvl].ok;
+                totalMax += state.stats[lvl].max;
+            });
+            const globalGrade = getGrade(totalOk, totalMax);
+
+            ctx.fillStyle = '#38bdf8';
+            ctx.font = 'bold 22px Inter, sans-serif';
+            ctx.fillText(`Alumne/a: ${studentName}   |   NOTA GLOBAL: ${globalGrade} / 10`, 50, 110);
+
+            const dateStr = new Date().toLocaleDateString('ca-ES');
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '16px Inter, sans-serif';
+            ctx.fillText(`Data: ${dateStr}   |   Tecnologia 4t ESO - Electrònica Analògica`, 50, 138);
+
+            // Caixes dels 3 nivells
+            [1, 2, 3].forEach((lvl, i) => {
+                const s = state.stats[lvl];
+                const gradeStr = getGrade(s.ok, s.max) + ' / 10';
+                const x = 50 + i * 270;
+                const y = 175;
+
+                ctx.fillStyle = '#1e293b';
+                ctx.fillRect(x, y, 250, 115);
+                ctx.strokeStyle = '#475569';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(x, y, 250, 115);
+
+                ctx.fillStyle = '#cbd5e1';
+                ctx.font = 'bold 16px Inter, sans-serif';
+                ctx.fillText(`${lvl}. ${s.name}`, x + 18, y + 32);
+
+                ctx.fillStyle = (s.ok / s.max) >= 0.5 ? '#34d399' : '#f87171';
+                ctx.font = 'bold 30px monospace';
+                ctx.fillText(gradeStr, x + 18, y + 72);
+
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = '14px Inter, sans-serif';
+                ctx.fillText(`Encerts: ${s.ok} de ${s.max}`, x + 18, y + 98);
+            });
+
+            // Punts forts i a reforçar (curts i visuals)
+            const { strengths, weaknesses } = getAnalysisLists();
+
+            ctx.fillStyle = '#34d399';
+            ctx.font = 'bold 20px Inter, sans-serif';
+            ctx.fillText('Punts Forts:', 50, 340);
+            ctx.fillStyle = '#e2e8f0';
+            ctx.font = '18px Inter, sans-serif';
+            strengths.forEach((item, i) => {
+                ctx.fillText(item, 50, 375 + i * 32);
+            });
+
+            ctx.fillStyle = '#fbbf24';
+            ctx.font = 'bold 20px Inter, sans-serif';
+            ctx.fillText('A Reforçar:', 470, 340);
+            ctx.fillStyle = '#e2e8f0';
+            ctx.font = '18px Inter, sans-serif';
+            weaknesses.forEach((item, i) => {
+                ctx.fillText(item, 470, 375 + i * 32);
+            });
+
+            // Peu
+            ctx.fillStyle = '#64748b';
+            ctx.font = '14px Inter, sans-serif';
+            ctx.fillText('IE Can Filuà · Evidència per a Google Classroom', 50, 495);
+
+            // Descàrrega
+            const link = document.createElement('a');
+            link.download = `avaluacio_resistencies_${studentName.replace(/\s+/g, '_').toLowerCase()}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
         }
 
         function showFeedback(isSuccess, htmlContent) {
@@ -780,6 +1101,7 @@
 
         window.onload = function() {
             buildReferenceTable();
+            [1, 2, 3].forEach(lvl => buildLevelQueue(lvl));
             setLevel(1);
         };
     </script>
