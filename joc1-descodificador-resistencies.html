@@ -363,65 +363,78 @@
         </div>
     </div>
 
+    <!-- Peu de pàgina -->
+    <footer class="text-center py-4 text-xs text-slate-500 border-t border-slate-800/80">
+        Tecno Laura
+    </footer>
+
     <script>
         // ==========================================
-        // 1. DADES DEL CODI DE COLORS (SEGONS APUNTS)
+        // 1. TAULA DEL CODI DE COLORS (4 BANDES)
         // ==========================================
-        const COLOR_CODES = [
-            { name: 'Negre',    hex: '#18181b', text: '#ffffff', digit: 0, mult: 1,       multStr: '× 1',         tol: null },
-            { name: 'Marró',    hex: '#78350f', text: '#ffffff', digit: 1, mult: 10,      multStr: '× 10',        tol: null },
-            { name: 'Vermell',  hex: '#dc2626', text: '#ffffff', digit: 2, mult: 100,     multStr: '× 100',       tol: null },
-            { name: 'Taronja',  hex: '#ea580c', text: '#ffffff', digit: 3, mult: 1000,    multStr: '× 1.000',     tol: null },
-            { name: 'Groc',     hex: '#eab308', text: '#0f172a', digit: 4, mult: 10000,   multStr: '× 10.000',    tol: null },
-            { name: 'Verd',     hex: '#16a34a', text: '#ffffff', digit: 5, mult: 100000,  multStr: '× 100.000',   tol: null },
-            { name: 'Blau',     hex: '#2563eb', text: '#ffffff', digit: 6, mult: 1000000, multStr: '× 1.000.000', tol: null },
-            { name: 'Violeta',  hex: '#7c3aed', text: '#ffffff', digit: 7, mult: null,    multStr: '-',           tol: null },
-            { name: 'Gris',     hex: '#64748b', text: '#ffffff', digit: 8, mult: null,    multStr: '-',           tol: null },
-            { name: 'Blanc',    hex: '#f8fafc', text: '#0f172a', digit: 9, mult: null,    multStr: '-',           tol: null },
-            { name: 'Daurat',   hex: '#d97706', text: '#ffffff', digit: null, mult: null, multStr: '-',           tol: 5 },
-            { name: 'Platejat', hex: '#94a3b8', text: '#0f172a', digit: null, mult: null, multStr: '-',           tol: 10 }
+        const COLORS = [
+            { name: 'Negre',    digit: 0, mult: 1,        multText: '×1',          tol: null, hex: '#0f172a', tw: 'bg-slate-950 text-white border-slate-600' },
+            { name: 'Marró',    digit: 1, mult: 10,       multText: '×10',         tol: null, hex: '#78350f', tw: 'bg-amber-900 text-white border-amber-700' },
+            { name: 'Vermell',  digit: 2, mult: 100,      multText: '×100',        tol: null, hex: '#dc2626', tw: 'bg-red-600 text-white border-red-400' },
+            { name: 'Taronja',  digit: 3, mult: 1000,     multText: '×1.000',      tol: null, hex: '#ea580c', tw: 'bg-orange-500 text-white border-orange-300' },
+            { name: 'Groc',     digit: 4, mult: 10000,    multText: '×10.000',     tol: null, hex: '#eab308', tw: 'bg-yellow-400 text-slate-900 border-yellow-200' },
+            { name: 'Verd',     digit: 5, mult: 100000,   multText: '×100.000',    tol: null, hex: '#16a34a', tw: 'bg-green-600 text-white border-green-400' },
+            { name: 'Blau',     digit: 6, mult: 1000000,  multText: '×1.000.000',  tol: null, hex: '#2563eb', tw: 'bg-blue-600 text-white border-blue-400' },
+            { name: 'Violeta',  digit: 7, mult: null,     multText: '—',           tol: null, hex: '#7c3aed', tw: 'bg-violet-600 text-white border-violet-400' },
+            { name: 'Gris',     digit: 8, mult: null,     multText: '—',           tol: null, hex: '#64748b', tw: 'bg-slate-500 text-white border-slate-300' },
+            { name: 'Blanc',    digit: 9, mult: null,     multText: '—',           tol: null, hex: '#f8fafc', tw: 'bg-white text-slate-900 border-slate-300' },
+            { name: 'Daurat',   digit: null, mult: null,  multText: '—',           tol: 5,    hex: '#d97706', tw: 'bg-amber-500 text-slate-900 border-amber-300' },
+            { name: 'Platejat', digit: null, mult: null,  multText: '—',           tol: 10,   hex: '#cbd5e1', tw: 'bg-slate-300 text-slate-900 border-slate-100' }
         ];
 
-        // Valors comercials habituals a les pràctiques de 4t ESO (220Ω, 1kΩ, 4.7kΩ, 10kΩ, 47kΩ, etc.)
-        const STANDARD_VALUES = [
-            { d1: 2, d2: 2, m: 1 }, // 220 Ω (Pràctica 1!)
-            { d1: 1, d2: 0, m: 2 }, // 1 kΩ (Pràctica 7!)
-            { d1: 4, d2: 7, m: 2 }, // 4.7 kΩ (Exemple apunts!)
-            { d1: 1, d2: 0, m: 3 }, // 10 kΩ
-            { d1: 4, d2: 7, m: 3 }, // 47 kΩ (Exemple apunts pàg 8!)
-            { d1: 3, d2: 3, m: 1 }, // 330 Ω
-            { d1: 1, d2: 5, m: 2 }, // 1.5 kΩ (Activitat 2!)
-            { d1: 2, d2: 2, m: 3 }, // 22 kΩ (Activitat 2!)
-            { d1: 6, d2: 8, m: 2 }, // 6.8 kΩ (Activitat 2!)
-            { d1: 1, d2: 0, m: 1 }, // 100 Ω
-            { d1: 5, d2: 6, m: 1 }, // 560 Ω
-            { d1: 2, d2: 7, m: 2 }, // 2.7 kΩ
-            { d1: 1, d2: 0, m: 4 }, // 100 kΩ
-            { d1: 1, d2: 0, m: 5 }  // 1 MΩ
+        // Valors comercials habituals (incloent els de les pràctiques: 220, 1k, 10k, 47k)
+        const COMMON_RESISTORS = [
+            [1, 0, 1], [1, 2, 1], [1, 5, 1], [2, 2, 1], [3, 3, 1], [4, 7, 1], [5, 6, 1], [6, 8, 1],
+            [1, 0, 2], [1, 5, 2], [2, 2, 2], [3, 3, 2], [4, 7, 2], [6, 8, 2], [8, 2, 2],
+            [1, 0, 3], [1, 5, 3], [2, 2, 3], [3, 3, 3], [4, 7, 3], [6, 8, 3],
+            [1, 0, 4], [2, 2, 4], [4, 7, 4], [1, 0, 5], [2, 2, 5], [1, 0, 6]
+        ];
+
+        // Bancs ordenats per dificultat progressiva (xifres, multiplicador i tolerància)
+        // Format: [d1, d2, mult, tolIdx (10 = daurat ±5%, 11 = platejat ±10%)]
+        const EASY_POOL = [
+            [1, 0, 1, 10], [2, 2, 1, 10], [3, 3, 1, 10], [4, 7, 1, 10],
+            [1, 5, 1, 10], [5, 6, 1, 10], [1, 0, 2, 10], [2, 2, 2, 10]
+        ];
+        const MEDIUM_POOL = [
+            [1, 0, 2, 11], [3, 3, 2, 10], [4, 7, 2, 10], [6, 8, 2, 11],
+            [1, 0, 3, 10], [2, 2, 3, 10], [4, 7, 3, 10], [1, 5, 3, 11]
+        ];
+        const HARD_POOL = [
+            [3, 3, 3, 11], [6, 8, 3, 11], [8, 2, 2, 11], [1, 0, 4, 10],
+            [2, 2, 4, 11], [4, 7, 4, 10], [1, 0, 5, 10], [2, 2, 5, 11],
+            [1, 0, 6, 10]
         ];
 
         // ==========================================
         // 2. ESTAT DEL JOC
         // ==========================================
-        let state = {
+        const state = {
             level: 1,
             score: 0,
             streak: 0,
-            answered: false,
             selectedBand: 0,
-            // Resistència objectiu actual (índexs de COLOR_CODES)
-            targetBands: [2, 2, 1, 10], // 220 Ω ±5%
-            // Bandes que l'alumne està pintant al Nivell 2
-            userBands: [0, 0, 0, 10],
-            // Dades específiques del Nivell 3
-            measuredOhms: 220,
-            isWithinTolerance: true,
-            userVerdict: null,
-            // Estadístiques per avaluar punts forts i fluixos
+            answered: false,
+            verdict: null,
+            // Bandes actuals de l'alumne (nivell 1) i de la resistència objectiu
+            userBands: [2, 2, 1, 10],
+            targetBands: [2, 2, 1, 10],
+            targetValue: 220,
+            targetTol: 5,
+            ohmReading: 220,
+            isOhmValid: true,
+            // Cues de preguntes barrejades sense repetició
+            queues: { 1: [], 2: [], 3: [] },
+            // Estadístiques per a l'avaluació final
             stats: {
-                1: { ok: 0, fail: 0, max: 15, name: 'Pintar Franges', queue: [] },
-                2: { ok: 0, fail: 0, max: 10, name: 'Llegir Valor', queue: [] },
-                3: { ok: 0, fail: 0, max: 5,  name: 'Tolerància i Taller', queue: [] },
+                1: { name: 'Pintar Franges', ok: 0, fail: 0, max: 15 },
+                2: { name: 'Llegir Valor', ok: 0, fail: 0, max: 10 },
+                3: { name: 'Tolerància i Taller', ok: 0, fail: 0, max: 5 },
                 errors: {
                     digits: 0,
                     multiplier: 0,
@@ -433,20 +446,17 @@
         };
 
         // ==========================================
-        // 3. SINTETITZADOR D'ÀUDIO (TONE.JS)
+        // 3. SO (TONE.JS) I UTILITATS
         // ==========================================
         function playSound(type) {
             try {
                 if (typeof Tone === 'undefined') return;
                 if (Tone.context.state !== 'running') Tone.start();
-                
                 const synth = new Tone.Synth({
                     oscillator: { type: 'triangle' },
                     envelope: { attack: 0.01, decay: 0.1, sustain: 0.05, release: 0.2 }
                 }).toDestination();
-
                 const now = Tone.now();
-
                 if (type === 'success') {
                     synth.triggerAttackRelease('C5', '16n', now);
                     synth.triggerAttackRelease('E5', '16n', now + 0.09);
@@ -457,57 +467,10 @@
                 } else if (type === 'click') {
                     synth.triggerAttackRelease('A4', '32n', now);
                 }
-            } catch (e) {
-                // Ignorem errors d'àudio si el navegador bloqueja l'autoplay
-            }
+            } catch (e) {}
         }
 
-        // ==========================================
-        // 4. INICIALITZACIÓ I UTILITATS
-        // ==========================================
-        function formatOhms(ohms) {
-            if (ohms >= 1000000) {
-                return (ohms / 1000000).toLocaleString('ca-ES', { maximumFractionDigits: 2 }) + ' MΩ';
-            } else if (ohms >= 1000) {
-                return (ohms / 1000).toLocaleString('ca-ES', { maximumFractionDigits: 2 }) + ' kΩ';
-            }
-            return ohms.toLocaleString('ca-ES', { maximumFractionDigits: 2 }) + ' Ω';
-        }
-
-        function getNominalValue(bands) {
-            const d1 = COLOR_CODES[bands[0]].digit;
-            const d2 = COLOR_CODES[bands[1]].digit;
-            const mult = COLOR_CODES[bands[2]].mult;
-            return (d1 * 10 + d2) * mult;
-        }
-
-        function getTolerancePercent(bands) {
-            return COLOR_CODES[bands[3]].tol;
-        }
-
-        // Omplim la taula de referència del modal
-        function buildReferenceTable() {
-            const tbody = document.getElementById('reference-table-body');
-            tbody.innerHTML = '';
-            COLOR_CODES.forEach(c => {
-                const tr = document.createElement('tr');
-                tr.className = 'hover:bg-slate-700/40';
-                tr.innerHTML = `
-                    <td class="py-2 px-2 font-sans font-bold flex items-center gap-2">
-                        <span class="w-4 h-4 rounded-full inline-block border border-white/20" style="background-color: ${c.hex}"></span>
-                        <span>${c.name}</span>
-                    </td>
-                    <td class="py-2 px-2 text-center text-slate-200">${c.digit !== null ? c.digit : '-'}</td>
-                    <td class="py-2 px-2 text-center text-slate-200">${c.digit !== null ? c.digit : '-'}</td>
-                    <td class="py-2 px-2 text-right text-sky-300">${c.multStr}</td>
-                    <td class="py-2 px-2 text-right text-amber-300">${c.tol !== null ? '± ' + c.tol + '%' : '-'}</td>
-                `;
-                tbody.appendChild(tr);
-            });
-        }
-
-        // Generem cues barrejades sense repeticions per a cada nivell
-        function shuffleList(arr) {
+        function shuffleArray(arr) {
             const copy = [...arr];
             for (let i = copy.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
@@ -516,43 +479,155 @@
             return copy;
         }
 
-        function buildLevelQueue(lvl) {
-            const max = state.stats[lvl].max;
-            const list = [];
-            const shuffledPresets = shuffleList(STANDARD_VALUES);
+        function formatOhms(val) {
+            if (val >= 1000000) return `${+(val / 1000000).toFixed(2)} MΩ`;
+            if (val >= 1000) return `${+(val / 1000).toFixed(2)} kΩ`;
+            return `${+val.toFixed(2)} Ω`;
+        }
 
-            for (let i = 0; i < max; i++) {
-                if (i < shuffledPresets.length) {
-                    const p = shuffledPresets[i];
-                    list.push([p.d1, p.d2, p.m, Math.random() < 0.75 ? 10 : 11]);
+        function initQueues() {
+            const easy = shuffleArray(EASY_POOL);
+            const med = shuffleArray(MEDIUM_POOL);
+            const hard = shuffleArray(HARD_POOL);
+
+            // Nivell 1 (15 exercicis): 5 fàcils -> 5 mitjans -> 5 difícils
+            state.queues[1] = [
+                ...easy.slice(0, 5),
+                ...med.slice(0, 5),
+                ...hard.slice(0, 5)
+            ];
+
+            // Nivell 2 (10 exercicis): 4 fàcils -> 3 mitjans -> 3 difícils
+            state.queues[2] = [
+                ...shuffleArray(EASY_POOL).slice(0, 4),
+                ...shuffleArray(MEDIUM_POOL).slice(0, 3),
+                ...shuffleArray(HARD_POOL).slice(0, 3)
+            ];
+
+            // Nivell 3 (5 exercicis): toleràncies progressives (de ±10% senzill a ±5% amb decimals)
+            state.queues[3] = [
+                [1, 0, 1, 11], // 100 Ω ±10% (marge 90 - 110)
+                [2, 2, 1, 11], // 220 Ω ±10% (marge 198 - 242)
+                [1, 0, 2, 10], // 1 kΩ ±5%   (marge 950 - 1050)
+                [2, 2, 2, 10], // 2,2 kΩ ±5% (marge 2090 - 2310)
+                [4, 7, 3, 10]  // 47 kΩ ±5%  (marge 44650 - 49350)
+            ];
+        }
+
+        // ==========================================
+        // 4. TAULA DE REFERÈNCIA (MODAL)
+        // ==========================================
+        function buildReferenceTable() {
+            const tbody = document.getElementById('reference-table-body');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+            COLORS.forEach(c => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="py-2 px-2 flex items-center gap-2 font-sans font-semibold text-slate-100">
+                        <span class="inline-block w-4 h-4 rounded-sm border border-slate-500" style="background:${c.hex}"></span>
+                        ${c.name}
+                    </td>
+                    <td class="py-2 px-2 text-center text-slate-200">${c.digit !== null ? c.digit : '—'}</td>
+                    <td class="py-2 px-2 text-center text-slate-200">${c.digit !== null ? c.digit : '—'}</td>
+                    <td class="py-2 px-2 text-right text-sky-300">${c.multText}</td>
+                    <td class="py-2 px-2 text-right text-amber-300">${c.tol !== null ? `±${c.tol}%` : '—'}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // ==========================================
+        // 5. RENDERITZACIÓ DE LA RESISTÈNCIA I PALETA
+        // ==========================================
+        function renderResistorBands(bands) {
+            bands.forEach((colorIdx, i) => {
+                const el = document.getElementById(`band-${i}`);
+                if (!el) return;
+                el.style.backgroundColor = COLORS[colorIdx].hex;
+                if (state.level === 1 && i === state.selectedBand) {
+                    el.classList.add('band-active');
                 } else {
-                    const d1 = Math.floor(Math.random() * 9) + 1;
-                    const d2 = Math.floor(Math.random() * 10);
-                    const m = Math.floor(Math.random() * 6);
-                    list.push([d1, d2, m, Math.random() < 0.75 ? 10 : 11]);
+                    el.classList.remove('band-active');
+                }
+            });
+        }
+
+        function selectBand(bandIdx) {
+            if (state.level !== 1 || state.answered) return;
+            playSound('click');
+            state.selectedBand = bandIdx;
+            for (let i = 0; i < 4; i++) {
+                const btn = document.getElementById(`sel-btn-${i}`);
+                if (!btn) continue;
+                if (i === bandIdx) {
+                    btn.className = 'px-3 py-2 rounded-xl text-xs font-bold border transition cursor-pointer bg-sky-600 border-sky-400 text-white';
+                } else {
+                    btn.className = 'px-3 py-2 rounded-xl text-xs font-bold border transition cursor-pointer bg-slate-800 border-slate-600 text-slate-300';
                 }
             }
-            state.stats[lvl].queue = shuffleList(list);
+            renderResistorBands(state.userBands);
+            renderColorPalette();
         }
 
-        function generateRandomResistor() {
-            const s = state.stats[state.level];
-            if (s.queue.length === 0) {
-                buildLevelQueue(state.level);
-            }
-            const done = s.ok + s.fail;
-            return s.queue[done % s.max];
+        function renderColorPalette() {
+            const palette = document.getElementById('color-palette');
+            if (!palette) return;
+            palette.innerHTML = '';
+
+            let allowed = [];
+            if (state.selectedBand === 0) allowed = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+            else if (state.selectedBand === 1) allowed = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+            else if (state.selectedBand === 2) allowed = [0, 1, 2, 3, 4, 5, 6];
+            else if (state.selectedBand === 3) allowed = [10, 11];
+
+            allowed.forEach(colorIdx => {
+                const c = COLORS[colorIdx];
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                const isSelected = state.userBands[state.selectedBand] === colorIdx;
+                btn.className = `py-2.5 px-2 rounded-xl text-xs font-bold border-2 transition cursor-pointer ${c.tw} ${isSelected ? 'ring-2 ring-sky-400 scale-105' : 'opacity-90 hover:opacity-100'}`;
+                let sub = '';
+                if (state.selectedBand === 0 || state.selectedBand === 1) sub = ` (${c.digit})`;
+                else if (state.selectedBand === 2) sub = ` (${c.multText})`;
+                else if (state.selectedBand === 3) sub = ` (±${c.tol}%)`;
+                btn.textContent = `${c.name}${sub}`;
+                btn.onclick = () => {
+                    if (state.answered) return;
+                    playSound('click');
+                    state.userBands[state.selectedBand] = colorIdx;
+                    renderResistorBands(state.userBands);
+                    if (state.selectedBand < 3) {
+                        selectBand(state.selectedBand + 1);
+                    } else {
+                        renderColorPalette();
+                    }
+                };
+                palette.appendChild(btn);
+            });
         }
 
+        function selectVerdict(isValid) {
+            if (state.answered) return;
+            playSound('click');
+            state.verdict = isValid;
+            const okBtn = document.getElementById('btn-verdict-ok');
+            const badBtn = document.getElementById('btn-verdict-bad');
+            okBtn.className = 'py-3 px-4 rounded-xl border-2 font-bold text-sm transition cursor-pointer flex items-center justify-center gap-2 ' +
+                (isValid ? 'border-emerald-400 bg-emerald-900/60 text-emerald-200' : 'border-slate-600 bg-slate-900/60 text-slate-300 hover:bg-slate-800');
+            badBtn.className = 'py-3 px-4 rounded-xl border-2 font-bold text-sm transition cursor-pointer flex items-center justify-center gap-2 ' +
+                (!isValid ? 'border-rose-400 bg-rose-900/60 text-rose-200' : 'border-slate-600 bg-slate-900/60 text-slate-300 hover:bg-slate-800');
+        }
+
+        // ==========================================
+        // 6. CANVI DE NIVELL I CÀRREGA DE PREGUNTES
+        // ==========================================
         function updateProgressUI() {
             const s = state.stats[state.level];
             const done = s.ok + s.fail;
-            const current = Math.min(done + (state.answered ? 0 : 1), s.max);
-            const pct = Math.min(100, Math.round((Math.min(done, s.max) / s.max) * 100));
-
-            document.getElementById('progress-label').textContent = done >= s.max
-                ? `Apartat completat (${s.max}/${s.max})`
-                : `Exercici ${current} de ${s.max}`;
+            const currentNum = Math.min(done + (state.answered ? 0 : 1), s.max);
+            document.getElementById('progress-label').textContent = `Exercici ${currentNum} de ${s.max}`;
+            const pct = Math.min(100, (currentNum / s.max) * 100);
             document.getElementById('progress-bar').style.width = `${pct}%`;
         }
 
@@ -561,290 +636,157 @@
             state.level = lvl;
 
             for (let i = 1; i <= 3; i++) {
-                const btn = document.getElementById(`lvl-btn-${i}`);
+                const tab = document.getElementById(`lvl-btn-${i}`);
+                if (!tab) continue;
+                tab.className = i === lvl
+                    ? 'lvl-tab flex-1 min-w-[130px] py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-sky-600 text-white shadow-lg shadow-sky-900/40'
+                    : 'lvl-tab flex-1 min-w-[130px] py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-slate-800 text-slate-400 hover:bg-slate-700';
                 const ui = document.getElementById(`ui-level-${i}`);
-                if (i === lvl) {
-                    btn.className = 'lvl-tab flex-1 min-w-[130px] py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-sky-600 text-white shadow-lg shadow-sky-900/40';
-                    ui.classList.remove('hidden');
-                } else {
-                    btn.className = 'lvl-tab flex-1 min-w-[130px] py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-slate-800 text-slate-400 hover:bg-slate-700';
-                    ui.classList.add('hidden');
-                }
+                if (ui) ui.classList.toggle('hidden', i !== lvl);
             }
 
-            nextQuestion();
+            loadQuestion();
         }
 
-        function renderResistorBands(bands) {
-            for (let i = 0; i < 4; i++) {
-                const bandEl = document.getElementById(`band-${i}`);
-                if (!bandEl) continue;
-                const color = COLOR_CODES[bands[i]] || COLOR_CODES[0];
-                bandEl.style.backgroundColor = color.hex;
-                if (state.level === 1 && !state.answered && i === state.selectedBand) {
-                    bandEl.classList.add('band-active');
-                } else {
-                    bandEl.classList.remove('band-active');
-                }
-            }
-        }
-
-        function nextQuestion() {
+        function loadQuestion() {
             const s = state.stats[state.level];
             if (s.ok + s.fail >= s.max) {
                 openSummaryModal(state.level);
                 return;
             }
+
             state.answered = false;
-            state.targetBands = generateRandomResistor();
-            updateProgressUI();
-            
-            // Reiniciem botons i feedback
+            state.verdict = null;
             document.getElementById('feedback-box').classList.add('hidden');
             document.getElementById('check-btn').classList.remove('hidden');
             document.getElementById('next-btn').classList.add('hidden');
             document.getElementById('level-summary-btn').classList.add('hidden');
 
-            const nominal = getNominalValue(state.targetBands);
-            const tol = getTolerancePercent(state.targetBands);
+            const idx = s.ok + s.fail;
+            const [d1, d2, m, queuedTol] = state.queues[state.level][idx % state.queues[state.level].length];
+            const tolIdx = queuedTol !== undefined ? queuedTol : (Math.random() < 0.7 ? 10 : 11);
+            state.targetBands = [d1, d2, m, tolIdx];
+            state.targetValue = (d1 * 10 + d2) * COLORS[m].mult;
+            state.targetTol = COLORS[tolIdx].tol;
 
             if (state.level === 1) {
-                document.getElementById('level-badge').textContent = 'Nivell 1 · Configurar Resistència';
-                document.getElementById('question-title').textContent = "Pinta les franges del color correcte";
-                document.getElementById('question-subtitle').textContent = "Fes clic sobre cada banda de la resistència (o els botons) i tria el seu color.";
-                
-                document.getElementById('target-resistor-text').textContent = `${formatOhms(nominal)} ± ${tol}%`;
-                state.userBands = [0, 0, 0, 10]; // Reiniciem a Negre-Negre-Negre-Daurat
+                document.getElementById('level-badge').textContent = 'Nivell 1 · Pintar Franges';
+                document.getElementById('question-title').textContent = 'Pinta les 4 franges de la resistència';
+                document.getElementById('question-subtitle').textContent = 'Selecciona cada banda i tria el color corresponent al valor objectiu.';
+                document.getElementById('target-resistor-text').textContent = `${formatOhms(state.targetValue)} ± ${state.targetTol}%`;
+                state.userBands = [0, 0, 0, 0];
+                state.selectedBand = 0;
                 selectBand(0);
-
             } else if (state.level === 2) {
-                document.getElementById('level-badge').textContent = 'Nivell 2 · Llegir Codi de Colors';
-                document.getElementById('question-title').textContent = "Quin és el valor nominal d'aquesta resistència?";
-                document.getElementById('question-subtitle').textContent = "Observa les 4 bandes d'esquerra a dreta i introdueix el valor i la tolerància.";
-                
+                document.getElementById('level-badge').textContent = 'Nivell 2 · Llegir Valor';
+                document.getElementById('question-title').textContent = 'Quin és el valor nominal d\'aquesta resistència?';
+                document.getElementById('question-subtitle').textContent = 'Fixa\'t en les 4 franges de colors d\'esquerra a dreta.';
                 document.getElementById('input-ohms').value = '';
                 document.getElementById('select-unit').value = '1';
                 document.getElementById('select-tol').value = '5';
                 renderResistorBands(state.targetBands);
-                setTimeout(() => document.getElementById('input-ohms').focus(), 100);
-
             } else if (state.level === 3) {
-                document.getElementById('level-badge').textContent = 'Nivell 3 · Toleràncies i Taller';
-                document.getElementById('question-title').textContent = "Verifica la resistència amb l'òhmmetre";
-                document.getElementById('question-subtitle').textContent = "Calcula el valor mínim i màxim en Ohms (Ω) i decideix si la lectura real és vàlida.";
-
-                renderResistorBands(state.targetBands);
-                
-                // Calculem marges reals
-                const margin = nominal * (tol / 100);
-                const minVal = nominal - margin;
-                const maxVal = nominal + margin;
-
-                // Decidim aleatòriament si la peça està bé (55%) o defectuosa (45%)
-                state.isWithinTolerance = Math.random() < 0.55;
-                if (state.isWithinTolerance) {
-                    // Un valor dins de [minVal, maxVal]
-                    const factor = (Math.random() * 1.8 - 0.9); // entre -0.9 i +0.9 del marge
-                    state.measuredOhms = Number((nominal + margin * factor).toFixed(1));
+                document.getElementById('level-badge').textContent = 'Nivell 3 · Tolerància i Taller';
+                document.getElementById('question-title').textContent = 'Calcula el marge admès i verifica la lectura';
+                document.getElementById('question-subtitle').textContent = 'Determina el mínim i màxim en Ohms (Ω) i digues si la peça és vàlida.';
+                const margin = state.targetValue * (state.targetTol / 100);
+                state.isOhmValid = Math.random() < 0.55;
+                if (state.isOhmValid) {
+                    const offset = (Math.random() * 1.6 - 0.8) * margin;
+                    state.ohmReading = +(state.targetValue + offset).toFixed(1);
                 } else {
-                    // Un valor fora de rang (entre 12% i 28% d'error)
-                    const sign = Math.random() < 0.5 ? -1 : 1;
-                    const errorRatio = (tol / 100) + 0.06 + Math.random() * 0.15;
-                    state.measuredOhms = Number((nominal * (1 + sign * errorRatio)).toFixed(1));
+                    const sign = Math.random() < 0.5 ? 1 : -1;
+                    const offset = sign * margin * (1.25 + Math.random() * 0.6);
+                    state.ohmReading = Math.max(0.1, +(state.targetValue + offset).toFixed(1));
                 }
-
-                document.getElementById('ohmmeter-reading').textContent = `${state.measuredOhms} Ω`;
+                document.getElementById('ohmmeter-reading').textContent = `${state.ohmReading} Ω`;
                 document.getElementById('input-min-ohm').value = '';
                 document.getElementById('input-max-ohm').value = '';
-                state.userVerdict = null;
-                updateVerdictButtons();
-            }
-        }
-
-        // ==========================================
-        // 6. INTERACCIÓ ESPECÍFICA NIVELL 1 I 3
-        // ==========================================
-        function selectBand(bandIdx) {
-            if (state.level !== 1 || state.answered) return;
-            playSound('click');
-            state.selectedBand = bandIdx;
-
-            // Actualitzem els botons selectors
-            for (let i = 0; i < 4; i++) {
-                const btn = document.getElementById(`sel-btn-${i}`);
-                if (i === bandIdx) {
-                    btn.className = 'px-3 py-2 rounded-xl text-xs font-bold border transition cursor-pointer bg-sky-600 border-sky-400 text-white shadow-md';
-                } else {
-                    btn.className = 'px-3 py-2 rounded-xl text-xs font-bold border transition cursor-pointer bg-slate-800 border-slate-600 text-slate-300 hover:bg-slate-700';
-                }
+                document.getElementById('btn-verdict-ok').className = 'py-3 px-4 rounded-xl border-2 border-slate-600 bg-slate-900/60 hover:bg-slate-800 font-bold text-sm text-slate-300 transition cursor-pointer flex items-center justify-center gap-2';
+                document.getElementById('btn-verdict-bad').className = 'py-3 px-4 rounded-xl border-2 border-slate-600 bg-slate-900/60 hover:bg-slate-800 font-bold text-sm text-slate-300 transition cursor-pointer flex items-center justify-center gap-2';
+                renderResistorBands(state.targetBands);
             }
 
-            renderResistorBands(state.userBands);
-            renderColorPalette(bandIdx);
-        }
-
-        function renderColorPalette(bandIdx) {
-            const palette = document.getElementById('color-palette');
-            palette.innerHTML = '';
-
-            COLOR_CODES.forEach((color, colorIdx) => {
-                // Filtrem quins colors són vàlids per a cada posició de banda
-                let isValidForBand = false;
-                let badgeText = '';
-
-                if (bandIdx === 0 || bandIdx === 1) {
-                    if (color.digit !== null) {
-                        isValidForBand = true;
-                        badgeText = `${color.digit}`;
-                    }
-                } else if (bandIdx === 2) {
-                    if (color.mult !== null) {
-                        isValidForBand = true;
-                        badgeText = color.multStr;
-                    }
-                } else if (bandIdx === 3) {
-                    if (color.tol !== null) {
-                        isValidForBand = true;
-                        badgeText = `±${color.tol}%`;
-                    }
-                }
-
-                if (!isValidForBand) return;
-
-                const isSelected = state.userBands[bandIdx] === colorIdx;
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.onclick = () => {
-                    if (state.answered) return;
-                    playSound('click');
-                    state.userBands[bandIdx] = colorIdx;
-                    renderResistorBands(state.userBands);
-                    renderColorPalette(bandIdx);
-                    // Avancem automàticament a la següent banda per fer-ho més àgil
-                    if (bandIdx < 3) {
-                        setTimeout(() => selectBand(bandIdx + 1), 180);
-                    }
-                };
-
-                btn.style.backgroundColor = color.hex;
-                btn.style.color = color.text;
-                btn.className = `p-2.5 rounded-xl font-bold text-xs flex items-center justify-between border-2 transition transform active:scale-95 cursor-pointer ${isSelected ? 'border-sky-300 ring-2 ring-sky-400 scale-105' : 'border-white/20 hover:opacity-90'}`;
-                btn.innerHTML = `
-                    <span>${color.name}</span>
-                    <span class="font-mono opacity-90 bg-black/20 px-1.5 py-0.5 rounded">${badgeText}</span>
-                `;
-                palette.appendChild(btn);
-            });
-        }
-
-        function selectVerdict(isOk) {
-            if (state.answered) return;
-            playSound('click');
-            state.userVerdict = isOk;
-            updateVerdictButtons();
-        }
-
-        function updateVerdictButtons() {
-            const btnOk = document.getElementById('btn-verdict-ok');
-            const btnBad = document.getElementById('btn-verdict-bad');
-
-            btnOk.className = state.userVerdict === true
-                ? 'py-3 px-4 rounded-xl border-2 border-emerald-400 bg-emerald-600/30 font-bold text-sm text-white transition cursor-pointer flex items-center justify-center gap-2 shadow-lg'
-                : 'py-3 px-4 rounded-xl border-2 border-slate-600 bg-slate-900/60 hover:bg-slate-800 font-bold text-sm text-slate-300 transition cursor-pointer flex items-center justify-center gap-2';
-
-            btnBad.className = state.userVerdict === false
-                ? 'py-3 px-4 rounded-xl border-2 border-rose-400 bg-rose-600/30 font-bold text-sm text-white transition cursor-pointer flex items-center justify-center gap-2 shadow-lg'
-                : 'py-3 px-4 rounded-xl border-2 border-slate-600 bg-slate-900/60 hover:bg-slate-800 font-bold text-sm text-slate-300 transition cursor-pointer flex items-center justify-center gap-2';
+            updateProgressUI();
         }
 
         // ==========================================
-        // 7. COMPROVACIÓ DE RESPOSTES I EXPLICACIÓ
+        // 7. COMPROVACIÓ DE RESPOSTES
         // ==========================================
+        function showFeedback(isSuccess, html) {
+            const box = document.getElementById('feedback-box');
+            box.classList.remove('hidden', 'bg-emerald-950/80', 'border-emerald-500/50', 'text-emerald-200', 'bg-rose-950/80', 'border-rose-500/50', 'text-rose-200');
+            box.classList.add(isSuccess ? 'bg-emerald-950/80' : 'bg-rose-950/80', isSuccess ? 'border-emerald-500/50' : 'border-rose-500/50', isSuccess ? 'text-emerald-200' : 'text-rose-200');
+            box.innerHTML = html;
+        }
+
         function checkAnswer() {
             if (state.answered) return;
-
-            const nominal = getNominalValue(state.targetBands);
-            const tol = getTolerancePercent(state.targetBands);
-            const c0 = COLOR_CODES[state.targetBands[0]];
-            const c1 = COLOR_CODES[state.targetBands[1]];
-            const c2 = COLOR_CODES[state.targetBands[2]];
-            const c3 = COLOR_CODES[state.targetBands[3]];
-
-            const breakdownText = `${c0.name} (${c0.digit}) · ${c1.name} (${c1.digit}) · ${c2.name} (${c2.multStr}) · ${c3.name} (±${c3.tol}%) = <strong>${formatOhms(nominal)} ± ${tol}%</strong>`;
-
             let isCorrect = false;
-            let explanation = '';
+            let msg = '';
 
             if (state.level === 1) {
-                isCorrect = state.userBands.every((val, idx) => val === state.targetBands[idx]);
-                if (isCorrect) {
-                    explanation = `<strong>Excel·lent muntatge!</strong> Les 4 franges corresponen exactament a ${formatOhms(nominal)} ± ${tol}% (${c0.name}, ${c1.name}, ${c2.name}, ${c3.name}).`;
-                } else {
-                    if (state.userBands[0] !== state.targetBands[0] || state.userBands[1] !== state.targetBands[1]) state.stats.errors.digits++;
-                    if (state.userBands[2] !== state.targetBands[2]) state.stats.errors.multiplier++;
-                    if (state.userBands[3] !== state.targetBands[3]) state.stats.errors.tolerance++;
-                    // Mostrem la solució correcta sobre la resistència perquè la vegin
-                    renderResistorBands(state.targetBands);
-                    explanation = `<strong>No coincideix!</strong> T'he mostrat els colors correctes a la resistència:<br>${breakdownText}`;
-                }
+                const d1Ok = state.userBands[0] === state.targetBands[0];
+                const d2Ok = state.userBands[1] === state.targetBands[1];
+                const mOk  = state.userBands[2] === state.targetBands[2];
+                const tOk  = state.userBands[3] === state.targetBands[3];
+                isCorrect = d1Ok && d2Ok && mOk && tOk;
+                if (!d1Ok || !d2Ok) state.stats.errors.digits++;
+                if (!mOk) state.stats.errors.multiplier++;
+                if (!tOk) state.stats.errors.tolerance++;
+
+                const sol = state.targetBands.map(idx => COLORS[idx].name).join(' - ');
+                msg = isCorrect
+                    ? `<strong>Correcte!</strong> Has configurat exactament ${formatOhms(state.targetValue)} ±${state.targetTol}% (${sol}).`
+                    : `<strong>Incorrecte.</strong> La combinació correcta per a ${formatOhms(state.targetValue)} ±${state.targetTol}% és: <strong>${sol}</strong>.`;
+                renderResistorBands(state.targetBands);
 
             } else if (state.level === 2) {
                 const rawVal = parseFloat(document.getElementById('input-ohms').value);
-                const multUnit = parseFloat(document.getElementById('select-unit').value);
-                const userTol = parseInt(document.getElementById('select-tol').value, 10);
-
-                if (isNaN(rawVal) || rawVal <= 0) {
-                    showFeedback(false, "⚠️ Escriu un valor numèric abans de comprovar la resposta!");
+                const mult = parseFloat(document.getElementById('select-unit').value);
+                const tol = parseInt(document.getElementById('select-tol').value, 10);
+                if (isNaN(rawVal)) {
+                    showFeedback(false, 'Introdueix un valor numèric abans de comprovar.');
                     return;
                 }
-
-                const userOhms = rawVal * multUnit;
-                // Permetem un petit marge d'arrodoniment en coma flotant
-                const valueMatches = Math.abs(userOhms - nominal) < 0.01;
-                const tolMatches = userTol === tol;
-
-                isCorrect = valueMatches && tolMatches;
-                if (isCorrect) {
-                    explanation = `<strong>Molt bé!</strong> Has llegit perfectament la resistència:<br>${breakdownText}`;
-                } else {
-                    if (!valueMatches) state.stats.errors.multiplier++;
-                    if (!tolMatches) state.stats.errors.tolerance++;
-                    explanation = `<strong>Revisa els colors:</strong> Has posat ${formatOhms(userOhms)} ±${userTol}%, però el valor correcte és:<br>${breakdownText}`;
+                const userOhms = rawVal * mult;
+                const valOk = Math.abs(userOhms - state.targetValue) < 0.01;
+                const tolOk = tol === state.targetTol;
+                isCorrect = valOk && tolOk;
+                if (!valOk) {
+                    const userRatio = userOhms / state.targetValue;
+                    if (Math.abs(Math.log10(userRatio) - Math.round(Math.log10(userRatio))) < 0.05 && userOhms > 0) {
+                        state.stats.errors.multiplier++;
+                    } else {
+                        state.stats.errors.digits++;
+                    }
                 }
+                if (!tolOk) state.stats.errors.tolerance++;
+                msg = isCorrect
+                    ? `<strong>Correcte!</strong> El valor nominal és <strong>${formatOhms(state.targetValue)} ± ${state.targetTol}%</strong>.`
+                    : `<strong>Incorrecte.</strong> El valor correcte és <strong>${formatOhms(state.targetValue)} ± ${state.targetTol}%</strong>.`;
 
             } else if (state.level === 3) {
-                const userMin = parseFloat(document.getElementById('input-min-ohm').value);
-                const userMax = parseFloat(document.getElementById('input-max-ohm').value);
-
-                if (isNaN(userMin) || isNaN(userMax) || state.userVerdict === null) {
-                    showFeedback(false, "⚠️ Omple el valor mínim, el màxim i tria si la peça és vàlida o defectuosa!");
+                const minIn = parseFloat(document.getElementById('input-min-ohm').value);
+                const maxIn = parseFloat(document.getElementById('input-max-ohm').value);
+                if (isNaN(minIn) || isNaN(maxIn) || state.verdict === null) {
+                    showFeedback(false, 'Omple el valor mínim, el màxim i selecciona si la peça és vàlida o defectuosa.');
                     return;
                 }
-
-                const margin = nominal * (tol / 100);
-                const realMin = nominal - margin;
-                const realMax = nominal + margin;
-
-                const minOk = Math.abs(userMin - realMin) <= 0.5;
-                const maxOk = Math.abs(userMax - realMax) <= 0.5;
-                const verdictOk = state.userVerdict === state.isWithinTolerance;
-
-                isCorrect = minOk && maxOk && verdictOk;
-                if (!minOk || !maxOk) state.stats.errors.limits++;
+                const margin = state.targetValue * (state.targetTol / 100);
+                const minOkVal = state.targetValue - margin;
+                const maxOkVal = state.targetValue + margin;
+                const limitsOk = Math.abs(minIn - minOkVal) <= Math.max(0.5, minOkVal * 0.01) &&
+                                 Math.abs(maxIn - maxOkVal) <= Math.max(0.5, maxOkVal * 0.01);
+                const verdictOk = state.verdict === state.isOhmValid;
+                isCorrect = limitsOk && verdictOk;
+                if (!limitsOk) state.stats.errors.limits++;
                 if (!verdictOk) state.stats.errors.verdict++;
-
-                const statusMsg = state.isWithinTolerance
-                    ? `La lectura de <strong>${state.measuredOhms} Ω</strong> està DINS del marge [${realMin} Ω, ${realMax} Ω], per tant la peça és <strong>VÀLIDA</strong>.`
-                    : `La lectura de <strong>${state.measuredOhms} Ω</strong> queda FORA del marge [${realMin} Ω, ${realMax} Ω], per tant és <strong>DEFECTUOSA</strong>.`;
-
-                if (isCorrect) {
-                    explanation = `<strong>Diagnòstic de taller impecable!</strong><br>Valor nominal: ${breakdownText}.<br>Marge d'error (${tol}%): ±${margin} Ω → Entre <strong>${realMin} Ω</strong> i <strong>${realMax} Ω</strong>.<br>${statusMsg}`;
-                } else {
-                    explanation = `<strong>Compte amb els càlculs de tolerància:</strong><br>Valor nominal: ${breakdownText}.<br>El ${tol}% de ${nominal} Ω són ${margin} Ω. Per tant, el marge real és de <strong>${realMin} Ω</strong> (mínim) a <strong>${realMax} Ω</strong> (màxim).<br>${statusMsg}`;
-                }
+                msg = isCorrect
+                    ? `<strong>Correcte!</strong> Marge: ${+minOkVal.toFixed(1)} Ω – ${+maxOkVal.toFixed(1)} Ω. Peça <strong>${state.isOhmValid ? 'VÀLIDA' : 'DEFECTUOSA'}</strong>.`
+                    : `<strong>Incorrecte.</strong> El marge correcte és <strong>${+minOkVal.toFixed(1)} Ω – ${+maxOkVal.toFixed(1)} Ω</strong>, per tant ${state.ohmReading} Ω és <strong>${state.isOhmValid ? 'VÀLIDA' : 'DEFECTUOSA'}</strong>.`;
             }
 
-            // Actualitzem puntuació i estat
             state.answered = true;
             if (isCorrect) {
                 playSound('success');
@@ -859,255 +801,230 @@
 
             document.getElementById('score-display').textContent = state.score;
             document.getElementById('streak-display').textContent = `${state.streak}🔥`;
-            updateProgressUI();
+            showFeedback(isCorrect, msg);
 
-            showFeedback(isCorrect, explanation);
             document.getElementById('check-btn').classList.add('hidden');
-            
-            const currentStats = state.stats[state.level];
-            const isLevelDone = (currentStats.ok + currentStats.fail) >= currentStats.max;
-            const nextBtn = document.getElementById('next-btn');
-            nextBtn.textContent = isLevelDone ? 'Finalitzar apartat →' : 'Següent Repte →';
-            nextBtn.classList.remove('hidden');
-            document.getElementById('level-summary-btn').classList.remove('hidden');
-            nextBtn.focus();
+            const s = state.stats[state.level];
+            if (s.ok + s.fail >= s.max) {
+                document.getElementById('level-summary-btn').classList.remove('hidden');
+            } else {
+                document.getElementById('next-btn').classList.remove('hidden');
+            }
+            updateProgressUI();
+        }
+
+        function nextQuestion() {
+            playSound('click');
+            loadQuestion();
         }
 
         // ==========================================
-        // 7.1. RESUM D'APARTAT I INFORME PNG PER CLASSROOM
+        // 8. AVALUACIÓ, PUNTS FORTS/FEBLES I PNG
         // ==========================================
-        function getGrade(ok, max) {
-            return ((ok / max) * 10).toFixed(1).replace('.', ',');
-        }
-
         function getAnalysisLists() {
             const strengths = [];
             const weaknesses = [];
 
-            [1, 2, 3].forEach(lvl => {
-                const s = state.stats[lvl];
-                const total = s.ok + s.fail;
-                if (total > 0) {
-                    const ratio = s.ok / total;
-                    if (ratio >= 0.75) {
-                        strengths.push(`${s.name} (${s.ok}/${s.max} encerts)`);
-                    } else {
-                        weaknesses.push(`Repassar l'apartat de ${s.name.toLowerCase()} (${s.ok}/${s.max})`);
-                    }
+            const lvl12Total = (state.stats[1].ok + state.stats[1].fail) + (state.stats[2].ok + state.stats[2].fail);
+            const lvl3Total = state.stats[3].ok + state.stats[3].fail;
+
+            const failedAllLvl1 = state.stats[1].ok === 0 && state.stats[1].fail > 0;
+            const failedAllLvl2 = state.stats[2].ok === 0 && state.stats[2].fail > 0;
+            const failedAllLvl3 = state.stats[3].ok === 0 && state.stats[3].fail > 0;
+
+            if (failedAllLvl1) {
+                weaknesses.push("Representació de valors mitjançant franges de colors");
+            }
+            if (failedAllLvl2) {
+                weaknesses.push("Lectura i conversió del codi de colors a valor nominal");
+            }
+            if (failedAllLvl3) {
+                weaknesses.push("Càlcul de toleràncies i verificació amb l'òhmmetre");
+            }
+
+            if (lvl12Total > 0 && !failedAllLvl1 && !failedAllLvl2) {
+                if (state.stats.errors.digits > 0) {
+                    weaknesses.push("Identificar la 1a i 2a banda de color (xifres significatives)");
+                } else {
+                    strengths.push("Domini de la 1a i 2a banda (xifres significatives)");
                 }
-            });
 
-            if (state.stats.errors.digits > 0) {
-                weaknesses.push("Identificar la 1a i 2a banda de color (xifres significatives)");
-            }
-            if (state.stats.errors.multiplier > 0) {
-                weaknesses.push("Aplicar la 3a banda (multiplicador) i les unitats (Ω, kΩ, MΩ)");
-            }
-            if (state.stats.errors.tolerance > 0) {
-                weaknesses.push("Distinguir la 4a banda de tolerància (daurat ±5% / platejat ±10%)");
-            }
-            if (state.stats.errors.limits > 0) {
-                weaknesses.push("Calcular el valor mínim i màxim admissible segons la tolerància");
-            }
-            if (state.stats.errors.verdict > 0) {
-                weaknesses.push("Determinar si la lectura de l'òhmmetre està dins o fora del marge");
+                if (state.stats.errors.multiplier > 0) {
+                    weaknesses.push("Aplicar la 3a banda (multiplicador) i les unitats (Ω, kΩ, MΩ)");
+                } else {
+                    strengths.push("Ús correcte del multiplicador i les unitats (Ω, kΩ, MΩ)");
+                }
+
+                if (state.stats.errors.tolerance > 0) {
+                    weaknesses.push("Distinguir la 4a banda de tolerància (daurat ±5% / platejat ±10%)");
+                } else {
+                    strengths.push("Identificació correcta de la banda de tolerància (±5% / ±10%)");
+                }
             }
 
-            if (strengths.length === 0) strengths.push("Continua practicant per consolidar els conceptes");
-            if (weaknesses.length === 0) weaknesses.push("Cap errada detectada. Molt bona feina");
+            if (lvl3Total > 0 && !failedAllLvl3) {
+                if (state.stats.errors.limits > 0) {
+                    weaknesses.push("Calcular el valor mínim i màxim admissible segons la tolerància");
+                } else {
+                    strengths.push("Càlcul correcte dels límits mínim i màxim de tolerància");
+                }
+
+                if (state.stats.errors.verdict > 0) {
+                    weaknesses.push("Determinar si la lectura de l'òhmmetre està dins o fora del marge");
+                } else {
+                    strengths.push("Diagnòstic encertat amb les lectures de l'òhmmetre");
+                }
+            }
+
+            if (strengths.length === 0) {
+                strengths.push("Cap concepte consolidat encara");
+            }
+            if (weaknesses.length === 0) {
+                weaknesses.push("Cap errada detectada. Molt bona feina");
+            }
 
             return {
-                strengths: strengths.slice(0, 4),
-                weaknesses: weaknesses.slice(0, 4)
+                strengths: strengths.slice(0, 3),
+                weaknesses: weaknesses.slice(0, 3)
             };
         }
 
-        function openSummaryModal(focusLevel = null) {
-            playSound('click');
-            const titleEl = document.getElementById('summary-modal-title');
-            titleEl.innerHTML = focusLevel
-                ? `<span>📊</span> Avaluació: ${state.stats[focusLevel].name}`
-                : `<span>📊</span> Avaluació Final · Descodificador de Resistències`;
-
-            let totalOk = 0;
-            let totalMax = 0;
-            const grid = document.getElementById('summary-stats-grid');
-            grid.innerHTML = '';
-
-            [1, 2, 3].forEach(lvl => {
-                const s = state.stats[lvl];
-                totalOk += s.ok;
-                totalMax += s.max;
-                const done = s.ok + s.fail;
-                const grade = getGrade(s.ok, s.max);
-                const numericGrade = (s.ok / s.max) * 10;
-                const highlight = focusLevel === lvl ? 'border-sky-400 ring-2 ring-sky-500/30' : 'border-slate-700';
-
-                const card = document.createElement('div');
-                card.className = `bg-slate-900/90 border ${highlight} rounded-2xl p-3 text-center`;
-                card.innerHTML = `
-                    <span class="block text-[11px] font-bold text-slate-400 mb-1">${lvl}. ${s.name}</span>
-                    <span class="font-mono text-2xl font-extrabold ${done === 0 ? 'text-slate-500' : numericGrade >= 5 ? 'text-emerald-400' : 'text-rose-400'}">${done === 0 ? '-' : grade + ' / 10'}</span>
-                    <span class="block text-[11px] text-slate-400 mt-1">${s.ok}/${s.max} fets: ${done}</span>
-                `;
-                grid.appendChild(card);
-            });
-
-            document.getElementById('summary-global-grade').textContent = `${getGrade(totalOk, totalMax)} / 10`;
-
-            const { strengths, weaknesses } = getAnalysisLists();
-            document.getElementById('summary-strengths').innerHTML = strengths.map(t => `<li class="font-medium">• ${t}</li>`).join('');
-            document.getElementById('summary-weaknesses').innerHTML = weaknesses.map(t => `<li class="font-medium">• ${t}</li>`).join('');
-
-            document.getElementById('summary-modal').classList.remove('hidden');
-        }
-
-        function closeSummaryModal() {
-            playSound('click');
-            document.getElementById('summary-modal').classList.add('hidden');
-        }
-
-        function downloadReportImage() {
-            playSound('click');
-            const studentName = document.getElementById('student-name-input').value.trim() || 'Alumne/a';
-            const canvas = document.createElement('canvas');
-            canvas.width = 900;
-            canvas.height = 540;
-            const ctx = canvas.getContext('2d');
-
-            // Fons
-            ctx.fillStyle = '#0f172a';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            // Marc exterior
-            ctx.strokeStyle = '#38bdf8';
-            ctx.lineWidth = 4;
-            ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
-
-            // Títol
-            ctx.fillStyle = '#f8fafc';
-            ctx.font = 'bold 28px Inter, sans-serif';
-            ctx.fillText('Avaluació: El Descodificador de Resistències', 50, 72);
-
+        function calcGlobalGrade() {
             let totalOk = 0;
             let totalMax = 0;
             [1, 2, 3].forEach(lvl => {
                 totalOk += state.stats[lvl].ok;
                 totalMax += state.stats[lvl].max;
             });
-            const globalGrade = getGrade(totalOk, totalMax);
+            return totalMax > 0 ? ((totalOk / totalMax) * 10).toFixed(1) : '0.0';
+        }
+
+        function openSummaryModal(focusLevel = null) {
+            const modal = document.getElementById('summary-modal');
+            modal.classList.remove('hidden');
+
+            document.getElementById('summary-global-grade').textContent = `${calcGlobalGrade()} / 10`;
+
+            const grid = document.getElementById('summary-stats-grid');
+            grid.innerHTML = '';
+            [1, 2, 3].forEach(lvl => {
+                const s = state.stats[lvl];
+                const grade = ((s.ok / s.max) * 10).toFixed(1);
+                const card = document.createElement('div');
+                card.className = `rounded-2xl p-3.5 border text-center ${focusLevel === lvl ? 'bg-sky-950/60 border-sky-400' : 'bg-slate-900/70 border-slate-700'}`;
+                card.innerHTML = `
+                    <span class="block text-[11px] font-bold text-slate-400 uppercase">${lvl}. ${s.name}</span>
+                    <span class="block font-mono text-2xl font-extrabold text-white my-1">${grade}<span class="text-sm text-slate-400">/10</span></span>
+                    <span class="block text-xs text-slate-300">${s.ok}/${s.max} encerts</span>
+                `;
+                grid.appendChild(card);
+            });
+
+            const { strengths, weaknesses } = getAnalysisLists();
+            document.getElementById('summary-strengths').innerHTML = strengths.map(t => `<li>• ${t}</li>`).join('');
+            document.getElementById('summary-weaknesses').innerHTML = weaknesses.map(t => `<li>• ${t}</li>`).join('');
+        }
+
+        function downloadReportImage() {
+            const studentName = (document.getElementById('student-name-input').value || 'Alumne').trim();
+            const canvas = document.createElement('canvas');
+            canvas.width = 900;
+            canvas.height = 540;
+            const ctx = canvas.getContext('2d');
+
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(30, 30, 840, 480);
 
             ctx.fillStyle = '#38bdf8';
-            ctx.font = 'bold 22px Inter, sans-serif';
-            ctx.fillText(`Alumne/a: ${studentName}   |   NOTA GLOBAL: ${globalGrade} / 10`, 50, 110);
+            ctx.font = 'bold 28px Inter, sans-serif';
+            ctx.fillText('Informe d\'Avaluació · Resistències', 50, 80);
+
+            ctx.fillStyle = '#f8fafc';
+            ctx.font = 'bold 20px Inter, sans-serif';
+            ctx.fillText(`Alumne/a: ${studentName}`, 50, 112);
 
             const dateStr = new Date().toLocaleDateString('ca-ES');
             ctx.fillStyle = '#94a3b8';
             ctx.font = '16px Inter, sans-serif';
-            ctx.fillText(`Data: ${dateStr}   |   Tecnologia 4t ESO - Electrònica Analògica`, 50, 138);
+            ctx.fillText(`Data: ${dateStr}   |   Tecno Laura`, 50, 138);
+
+            // Nota global
+            ctx.fillStyle = '#312e81';
+            ctx.fillRect(650, 62, 190, 76);
+            ctx.fillStyle = '#c7d2fe';
+            ctx.font = 'bold 13px Inter, sans-serif';
+            ctx.fillText('NOTA GLOBAL', 700, 86);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 28px monospace';
+            ctx.fillText(`${calcGlobalGrade()}/10`, 692, 122);
 
             // Caixes dels 3 nivells
             [1, 2, 3].forEach((lvl, i) => {
                 const s = state.stats[lvl];
-                const gradeStr = getGrade(s.ok, s.max) + ' / 10';
+                const grade = ((s.ok / s.max) * 10).toFixed(1);
                 const x = 50 + i * 270;
-                const y = 175;
-
-                ctx.fillStyle = '#1e293b';
-                ctx.fillRect(x, y, 250, 115);
-                ctx.strokeStyle = '#475569';
-                ctx.lineWidth = 2;
-                ctx.strokeRect(x, y, 250, 115);
-
-                ctx.fillStyle = '#cbd5e1';
-                ctx.font = 'bold 16px Inter, sans-serif';
-                ctx.fillText(`${lvl}. ${s.name}`, x + 18, y + 32);
-
-                ctx.fillStyle = (s.ok / s.max) >= 0.5 ? '#34d399' : '#f87171';
-                ctx.font = 'bold 30px monospace';
-                ctx.fillText(gradeStr, x + 18, y + 72);
-
+                ctx.fillStyle = '#0f172a';
+                ctx.fillRect(x, 165, 250, 95);
                 ctx.fillStyle = '#94a3b8';
-                ctx.font = '14px Inter, sans-serif';
-                ctx.fillText(`Encerts: ${s.ok} de ${s.max}`, x + 18, y + 98);
+                ctx.font = 'bold 14px Inter, sans-serif';
+                ctx.fillText(`${lvl}. ${s.name}`, x + 16, 194);
+                ctx.fillStyle = '#38bdf8';
+                ctx.font = 'bold 28px monospace';
+                ctx.fillText(`${grade}/10`, x + 16, 228);
+                ctx.fillStyle = '#cbd5e1';
+                ctx.font = '13px Inter, sans-serif';
+                ctx.fillText(`${s.ok} de ${s.max} encerts`, x + 16, 248);
             });
 
-            // Punts forts i a reforçar (curts i visuals)
+            // Punts forts i a reforçar
             const { strengths, weaknesses } = getAnalysisLists();
-
+            ctx.fillStyle = '#064e3b';
+            ctx.fillRect(50, 285, 385, 175);
             ctx.fillStyle = '#34d399';
-            ctx.font = 'bold 20px Inter, sans-serif';
-            ctx.fillText('Punts Forts:', 50, 340);
-            ctx.fillStyle = '#e2e8f0';
-            ctx.font = '15px Inter, sans-serif';
-            strengths.forEach((item, i) => {
-                ctx.fillText(`• ${item}`, 50, 372 + i * 28);
-            });
+            ctx.font = 'bold 15px Inter, sans-serif';
+            ctx.fillText('PUNTS FORTS', 70, 315);
+            ctx.fillStyle = '#ecfdf5';
+            ctx.font = '13px Inter, sans-serif';
+            strengths.forEach((line, idx) => ctx.fillText(`• ${line}`, 70, 348 + idx * 28));
 
+            ctx.fillStyle = '#78350f';
+            ctx.fillRect(455, 285, 385, 175);
             ctx.fillStyle = '#fbbf24';
-            ctx.font = 'bold 20px Inter, sans-serif';
-            ctx.fillText('A Reforçar:', 455, 340);
-            ctx.fillStyle = '#e2e8f0';
-            ctx.font = '15px Inter, sans-serif';
-            weaknesses.forEach((item, i) => {
-                ctx.fillText(`• ${item}`, 455, 372 + i * 28);
-            });
+            ctx.font = 'bold 15px Inter, sans-serif';
+            ctx.fillText('A REFORÇAR', 475, 315);
+            ctx.fillStyle = '#fffbeb';
+            ctx.font = '13px Inter, sans-serif';
+            weaknesses.forEach((line, idx) => ctx.fillText(`• ${line}`, 475, 348 + idx * 28));
 
-            // Peu
             ctx.fillStyle = '#64748b';
             ctx.font = '14px Inter, sans-serif';
-            ctx.fillText('IE Can Filuà · Evidència per a Google Classroom', 50, 495);
+            ctx.fillText('Tecno Laura', 50, 495);
 
-            // Descàrrega
             const link = document.createElement('a');
-            link.download = `avaluacio_resistencies_${studentName.replace(/\s+/g, '_').toLowerCase()}.png`;
+            link.download = `avaluacio_resistencies_${(studentName || 'alumne').replace(/\s+/g, '_')}.png`;
             link.href = canvas.toDataURL('image/png');
             link.click();
         }
 
-        function showFeedback(isSuccess, htmlContent) {
-            const box = document.getElementById('feedback-box');
-            box.classList.remove('hidden', 'bg-emerald-950/80', 'border-emerald-500/50', 'text-emerald-200', 'bg-rose-950/80', 'border-rose-500/50', 'text-rose-200');
-            
-            if (isSuccess) {
-                box.classList.add('bg-emerald-950/80', 'border-emerald-500/50', 'text-emerald-200');
-            } else {
-                box.classList.add('bg-rose-950/80', 'border-rose-500/50', 'text-rose-200');
-            }
-            box.innerHTML = htmlContent;
+        function closeSummaryModal() {
+            document.getElementById('summary-modal').classList.add('hidden');
         }
 
-        // ==========================================
-        // 8. ESDEVENIMENTS I ARRANJAMENT
-        // ==========================================
+        // Esdeveniments dels modals
         document.getElementById('toggle-table-btn').addEventListener('click', () => {
-            playSound('click');
             document.getElementById('color-table-modal').classList.remove('hidden');
         });
-
         document.getElementById('close-table-btn').addEventListener('click', () => {
-            playSound('click');
             document.getElementById('color-table-modal').classList.add('hidden');
         });
 
-        // Permetre prémer Enter per comprovar o passar al següent
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') {
-                if (!document.getElementById('color-table-modal').classList.contains('hidden')) {
-                    document.getElementById('color-table-modal').classList.add('hidden');
-                    return;
-                }
-                if (!state.answered) {
-                    checkAnswer();
-                } else {
-                    nextQuestion();
-                }
-            }
-        });
-
+        // Inicialització del joc
         window.onload = function() {
+            initQueues();
             buildReferenceTable();
-            [1, 2, 3].forEach(lvl => buildLevelQueue(lvl));
             setLevel(1);
         };
     </script>
